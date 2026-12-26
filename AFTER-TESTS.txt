@@ -1,0 +1,63 @@
+74f8afa4f8fc3b9dec137cafc6b82a0efd51d80f
+go version go1.24.4 linux/amd64
+
+$ go test -count=1 -v -run ^(TestGroupKeyCollision|TestGroupKeyRoundTrip|TestParseGroupKeyLegacyValue)$ ./internal/query
+=== RUN   TestGroupKeyCollision
+--- PASS: TestGroupKeyCollision (0.00s)
+=== RUN   TestGroupKeyRoundTrip
+=== RUN   TestGroupKeyRoundTrip/plain
+=== RUN   TestGroupKeyRoundTrip/pipe
+=== RUN   TestGroupKeyRoundTrip/equals
+=== RUN   TestGroupKeyRoundTrip/backslash
+=== RUN   TestGroupKeyRoundTrip/combined
+--- PASS: TestGroupKeyRoundTrip (0.00s)
+    --- PASS: TestGroupKeyRoundTrip/plain (0.00s)
+    --- PASS: TestGroupKeyRoundTrip/pipe (0.00s)
+    --- PASS: TestGroupKeyRoundTrip/equals (0.00s)
+    --- PASS: TestGroupKeyRoundTrip/backslash (0.00s)
+    --- PASS: TestGroupKeyRoundTrip/combined (0.00s)
+=== RUN   TestParseGroupKeyLegacyValue
+--- PASS: TestParseGroupKeyLegacyValue (0.00s)
+PASS
+ok  	github.com/chronicle-db/chronicle/internal/query	0.004s
+exit 0
+
+$ go test ./internal/query/...
+ok  	github.com/chronicle-db/chronicle/internal/query	0.020s
+exit 0
+
+$ go build ./...
+go: downloading golang.org/x/crypto v0.28.0
+go: downloading gopkg.in/yaml.v3 v3.0.1
+go: downloading github.com/aws/aws-sdk-go-v2 v1.41.1
+go: downloading github.com/aws/aws-sdk-go-v2/service/s3 v1.53.1
+go: downloading github.com/aws/aws-sdk-go-v2/credentials v1.17.11
+go: downloading github.com/golang/snappy v1.0.0
+go: downloading github.com/prometheus/prometheus v0.53.0
+go: downloading github.com/gorilla/websocket v1.5.3
+go: downloading github.com/aws/aws-sdk-go-v2/config v1.27.11
+go: downloading modernc.org/sqlite v1.44.3
+go: downloading github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.18.17
+go: downloading github.com/aws/aws-sdk-go-v2/internal/ini v1.8.4
+go: downloading github.com/aws/aws-sdk-go-v2/service/ssooidc v1.35.13
+go: downloading github.com/aws/aws-sdk-go-v2/service/sts v1.41.6
+go: downloading github.com/aws/aws-sdk-go-v2/service/sso v1.30.9
+go: downloading github.com/aws/smithy-go v1.24.0
+go: downloading github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.4
+go: downloading github.com/aws/aws-sdk-go-v2/internal/configsources v1.4.17
+go: downloading github.com/aws/aws-sdk-go-v2/internal/v4a v1.4.17
+go: downloading github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.4
+go: downloading github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.13.17
+go: downloading github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.19.17
+go: downloading github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.9.8
+go: downloading github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.7.17
+go: downloading github.com/gogo/protobuf v1.3.2
+go: downloading modernc.org/libc v1.67.6
+go: downloading golang.org/x/sys v0.37.0
+go: downloading modernc.org/memory v1.11.0
+go: downloading github.com/google/uuid v1.6.0
+go: downloading golang.org/x/exp v0.0.0-20251023183803-a4bb9ffd2546
+go: downloading modernc.org/mathutil v1.7.1
+go: downloading github.com/dustin/go-humanize v1.0.1
+go: downloading github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec
+exit 0
