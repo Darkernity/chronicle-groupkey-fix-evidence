@@ -1,0 +1,12 @@
+74f8afa4f8fc3b9dec137cafc6b82a0efd51d80f
+?? internal/query/groupkey_test.go
+go version go1.24.4 linux/amd64
+$ go test -count=1 -v -run ^TestGroupKeyCollision$ ./internal/query
+=== RUN   TestGroupKeyCollision
+    groupkey_test.go:14: distinct tags map["a":"x|b=y" "b":"z"] and map["a":"x" "b":"y|b=z"] produced the same key "a=x|b=y|b=z"
+    groupkey_test.go:27: want two groups in the same window, got 1 groups and points [{Metric: Tags:map[a:x b:z] Value:30 Timestamp:0}]
+--- FAIL: TestGroupKeyCollision (0.00s)
+FAIL
+FAIL	github.com/chronicle-db/chronicle/internal/query	0.008s
+FAIL
+exit 1
